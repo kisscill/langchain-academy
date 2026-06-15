@@ -3,6 +3,8 @@ from langchain_openai import ChatOpenAI
 
 from langgraph.graph import START, StateGraph, MessagesState
 from langgraph.prebuilt import tools_condition, ToolNode
+import os
+
 
 def add(a: int, b: int) -> int:
     """Adds a and b.
@@ -34,7 +36,13 @@ def divide(a: int, b: int) -> float:
 tools = [add, multiply, divide]
 
 # Define LLM with bound tools
-llm = ChatOpenAI(model="gpt-4o")
+# llm = ChatOpenAI(model="gpt-4o")
+  # 初始化OpenAI聊天模型
+llm = ChatOpenAI(
+    model="deepseek-chat",
+    api_key=os.getenv("DEEPSEEK_API_KEY"),
+    base_url=os.getenv("DEEPSEEK_URL")
+)
 llm_with_tools = llm.bind_tools(tools)
 
 # System message
